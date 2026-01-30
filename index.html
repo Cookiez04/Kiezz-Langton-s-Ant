@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiezz Langton’s Ant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="placementOverlay" class="placement">
+      <div class="placement-message">
+        <span>Planting Mode</span>
+        <span class="placement-sub">Click a cell to drop the ant</span>
+      </div>
+      <div class="placement-corner tl"></div>
+      <div class="placement-corner tr"></div>
+      <div class="placement-corner bl"></div>
+      <div class="placement-corner br"></div>
+      <div id="placementCursor" class="placement-cursor"></div>
+    </div>
+    <div class="toolbar">
+      <button id="toggleRun" class="btn">Play</button>
+      <button id="stepOnce" class="btn">Step</button>
+      <button id="reset" class="btn">Reset</button>
+      <button id="toggleFollow" class="btn">Roam</button>
+      <div class="slider">
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="0" max="100" value="10" />
+      </div>
+    </div>
+    <div class="hud">
+      <div><span>Steps</span><span id="stepCount">0</span></div>
+      <div><span>Speed</span><span id="speedValue">2</span></div>
+      <div><span>Zoom</span><span id="zoomValue">1.00x</span></div>
+      <div><span>Ants</span><span id="antCount">1</span></div>
+      <div><span>Spectating</span><span id="spectatingName">Atlas</span></div>
+    </div>
+    <details class="drawer">
+      <summary>Advanced</summary>
+      <div class="drawer-content">
+        <label class="toggle">
+          <span>Theme</span>
+          <select id="theme">
+            <option value="dark" selected>Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+        <div id="themeEaster" class="easter"></div>
+        <label class="toggle">
+          <span>Grid</span>
+          <input id="gridToggle" type="checkbox" />
+        </label>
+        <label class="toggle">
+          <span>Follow</span>
+          <input id="followToggle" type="checkbox" checked />
+        </label>
+        <label class="toggle">
+          <span>Heatmap</span>
+          <input id="heatToggle" type="checkbox" />
+        </label>
+        <label class="slider">
+          <span>Zoom</span>
+          <input id="zoom" type="range" min="0.25" max="6" step="0.01" value="1" />
+        </label>
+        <label class="slider">
+          <span>Max Speed</span>
+          <input id="maxSpeed" type="range" min="10" max="2000" value="200" />
+        </label>
+        <label class="slider">
+          <span>New Name</span>
+          <input id="newAntName" type="text" placeholder="Random" />
+        </label>
+        <button id="placeAnt" class="btn">Plant Ant</button>
+        <div id="placementHint" class="hint"></div>
+        <label class="slider">
+          <span>Spectate</span>
+          <select id="antSelect"></select>
+        </label>
+        <label class="slider">
+          <span>Rename</span>
+          <input id="antNameInput" type="text" placeholder="New name" />
+        </label>
+        <div class="row">
+          <button id="renameAnt" class="btn">Rename</button>
+          <button id="removeAnt" class="btn">Remove</button>
+        </div>
+        <button id="exportPng" class="btn">Export PNG</button>
+        <button id="resetView" class="btn">Reset View</button>
+      </div>
+    </details>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+:root {
+  --bg: #0b0d10;
+  --text: rgba(237, 239, 242, 0.7);
+  --text-strong: #edeff2;
+  --accent: #ff2d8d;
+  --cell: #edeff2;
+}
+
+[data-theme="light"] {
+  --bg: #fafafa;
+  --text: rgba(27, 27, 27, 0.7);
+  --text-strong: #1b1b1b;
+  --accent: #2563eb;
+  --cell: #1b1b1b;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text-strong);
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: transparent;
+  color: var(--text);
+}
+
+.btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-strong);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: rgba(237, 239, 242, 0.25);
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.slider input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.slider input[type="text"],
+.slider select {
+  background: transparent;
+  border: 1px solid rgba(237, 239, 242, 0.2);
+  color: var(--text-strong);
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  min-width: 90px;
+}
+
+.slider select {
+  background: rgba(11, 13, 16, 0.7);
+}
+
+[data-theme="light"] .slider select,
+[data-theme="light"] .slider input[type="text"] {
+  background: rgba(250, 250, 250, 0.95);
+  border-color: rgba(27, 27, 27, 0.2);
+  color: var(--text-strong);
+}
+
+.hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.hud div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-width: 120px;
+}
+
+.drawer {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  color: var(--text-strong);
+}
+
+.drawer summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(237, 239, 242, 0.15);
+}
+
+.drawer[open] summary {
+  margin-bottom: 8px;
+}
+
+.drawer-content {
+  display: grid;
+  gap: 10px;
+  background: rgba(11, 13, 16, 0.6);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(237, 239, 242, 0.1);
+  min-width: 180px;
+}
+
+[data-theme="light"] .drawer-content {
+  background: rgba(250, 250, 250, 0.85);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text);
+  gap: 8px;
+}
+
+.toggle select,
+.toggle input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.easter {
+  font-size: 11px;
+  color: var(--accent);
+  min-height: 14px;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--text);
+  min-height: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.placement {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: flex-start;
+  justify-content: flex-start;
+  color: var(--text-strong);
+  background: rgba(11, 13, 16, 0.35);
+  pointer-events: none;
+}
+
+[data-theme="light"] .placement {
+  background: rgba(250, 250, 250, 0.5);
+}
+
+.placement.show {
+  display: flex;
+}
+
+.placement-message {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: rgba(11, 13, 16, 0.55);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(237, 239, 242, 0.2);
+}
+
+[data-theme="light"] .placement-message {
+  background: rgba(250, 250, 250, 0.9);
+  border-color: rgba(27, 27, 27, 0.2);
+}
+
+.placement-sub {
+  font-size: 10px;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.placement-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  opacity: 0.6;
+}
+
+.placement-corner.tl {
+  top: 18px;
+  left: 18px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.placement-corner.tr {
+  top: 18px;
+  right: 18px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.placement-corner.bl {
+  bottom: 18px;
+  left: 18px;
+  border-right: none;
+  border-top: none;
+}
+
+.placement-corner.br {
+  bottom: 18px;
+  right: 18px;
+  border-left: none;
+  border-top: none;
+}
+
+.placement-cursor {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px dashed var(--accent);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px rgba(255, 45, 141, 0.25);
+}
